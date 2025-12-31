@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: parent(~{::#content})}">
+
+<head>
+<title>Add category</title>
+</head>
+<body>
+	<div id="content" class="text-center fs-4">
+		<h2>Add Category</h2>
+
+		<form action="/addcategory" method="POST">
+
+			<div>
+				<label for="Name">Category Name:</label> <input type="text"
+					id="categoryname" name="categoryname">
+			</div>
+			<br>
+			<div>
+				<label for="Name">Category Image:</label> <input type="text"
+					id="categoryimage" name="categoryimage">
+			</div>
+			<br>
+			<div>
+				<button type="submit">Add category</button>
+			</div>
+		</form>
+		
+		<div>
+		
+		<a href="/allcategory">All Category</a>
+		<table class="table mx-auto">
+			<thead>
+				<tr> 
+					<th>ID</th>
+					<th>Category Name</th>
+
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Loop through products added by the controller -->
+				<tr th:each="Category : ${Categories}">
+
+					<td th:text="${Category.catid}">Product Name</td>
+					<td th:text="${Category.categoryname}">Product Name</td>
+					
+					<td>
+
+
+
+
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		
+		</div>
+
+	</div>
+</body>
+</html>

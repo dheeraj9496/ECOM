@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{base :: parent(~{::#content})}">
+<head>
+<title>Product List</title>
+</head>
+
+<body >
+	<div id="content" class="text-center fs-4">
+		<h1>Available Products</h1>
+		<button class="button" onclick="document.location='/addprod'">Add
+			Products</button>
+		<table class="table mx-auto">
+			<thead>
+				<tr> 
+					<th>ID</th>
+					<th>Name</th>
+					<th>Price</th>
+					<th>Action</th>
+				</tr>
+			</thead>
+			<tbody>
+				<!-- Loop through products added by the controller -->
+				<tr th:each="Product : ${Products}">
+
+					<td th:text="${Product.prodid}">Product Name</td>
+					<td th:text="${Product.prodname}">Product Name</td>
+					<td th:text="${Product.prodprice}">Price</td>
+					<td>
+
+						<form th:action="@{/EditProd/{prodid} (prodid=${Product.prodid})}"
+							method="get">
+							<input type="hidden" name="prodid" th:value="${Product.prodid}">
+							<button type="submit">Edit</button>
+						</form>
+
+						<form th:action="@{/Delete/{prodid} (prodid=${Product.prodid})}"
+							method="post">
+							<input type="hidden" name="prodid" th:value="${Product.prodid}">
+							<button type="submit">Delete</button>
+						</form>
+
+
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+
+</html>
