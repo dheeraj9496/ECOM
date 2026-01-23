@@ -24,6 +24,12 @@ public class CategoryService {
 		return catrepo.findAll();
 		
 	}
+
+	public void deletecat(int catid) {
+		// TODO Auto-generated method stub
+		catrepo.deleteById(catid);
+		
+	}
 	
 	
 

@@ -46,7 +46,11 @@
 					
 					<td>
 
-
+	<form th:action="@{/deletecategory/{catid} (catid=${Category.catid})}"
+							method="post">
+							<input type="hidden" name="catid" th:value="${Category.catid}">
+							<button type="submit">Delete</button>
+						</form>
 
 
 					</td>

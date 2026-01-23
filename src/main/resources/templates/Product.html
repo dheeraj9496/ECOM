@@ -16,6 +16,8 @@
 					<th>ID</th>
 					<th>Name</th>
 					<th>Price</th>
+					<th>Quantity</th>
+					
 					<th>Action</th>
 				</tr>
 			</thead>
@@ -26,6 +28,7 @@
 					<td th:text="${Product.prodid}">Product Name</td>
 					<td th:text="${Product.prodname}">Product Name</td>
 					<td th:text="${Product.prodprice}">Price</td>
+					<td th:text="${Product.availableQuantity}">Price</td>
 					<td>
 
 						<form th:action="@{/EditProd/{prodid} (prodid=${Product.prodid})}"
